@@ -1,0 +1,17 @@
+
+
+1. Extraiga el archivo y copie la carpeta del hospital.
+
+2.Pegue dentro del directorio raíz (para xampp xampp/htdocs, para wamp wamp/www, para lamp var/www/html)
+
+3. Abra PHPMyAdmin (http://localhost/phpmyadmin)
+
+
+4. Importe el archivo hms.sql (que se encuentra dentro del paquete zip en la carpeta de archivos SQL)
+
+5.Ejecute el script http://localhost/hospital (frontend)
+
+detalles de registro
+Detalles de inicio de sesión para admin : admin/admin1234
+Detalles de inicio de sesión para Paciente: test@gmail.com/Test@123
+Detalles de inicio de sesión para Doctor: test@demo.com/Test@123

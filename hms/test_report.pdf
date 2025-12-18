@@ -1,0 +1,240 @@
+<?php
+// Deshabilitar la caché en el navegador
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+header("Expires: 0");
+
+// Iniciar sesión y verificar si ya está logueado
+session_start();
+if (isset($_SESSION['user_id'])) {
+    header("Location: dashboard.php"); // Redirige al usuario si ya está logueado
+    exit();
+}
+?>
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Hospital Medicate</title>
+  <link href="https://fonts.googleapis.com/css?family=Ropa+Sans" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="css/responsiveslides.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+  <script src="js/responsiveslides.min.js"></script>
+  <script>
+    $(function () {
+      $("#slider1").responsiveSlides({
+        maxwidth: 1600,
+        speed: 600
+      });
+    });
+  </script>
+  <style>
+    /* Reset de márgenes y paddings */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Ropa Sans', sans-serif;
+    }
+
+    /* Barra superior con color celeste y mayor altura */
+    .top-bar {
+      background-color: #007ACC; /* color celeste */
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      z-index: 999;
+      position: fixed;
+      top: 0;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-right: 20px;
+    }
+
+    /* Menú de navegación */
+    .top-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .top-nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+    }
+
+    .top-nav ul li a:hover,
+    .top-nav ul li a.active {
+      background-color: #007ACC; /* tono más oscuro de celeste */
+      border-radius: 5px;
+    }
+
+    /* Estilo del menú desplegable */
+    .top-nav ul li {
+      position: relative;
+    }
+
+    .top-nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #007ACC;
+      padding: 0;
+      border-radius: 5px;
+      width: 220px; /* Ajustamos el ancho del menú */
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .top-nav ul li:hover ul {
+      display: block;
+    }
+
+    .top-nav ul li ul li {
+      padding: 12px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .top-nav ul li ul li:last-child {
+      border-bottom: none;
+    }
+
+    .top-nav ul li ul li a {
+      padding: 8px 0;
+    }
+
+    /* Slider de imágenes centrado */
+    .image-slider {
+      max-width: 100%;
+      margin: 100px auto 20px auto; /* Ajustar el margen superior para que no se solape con la barra */
+      text-align: center;
+    }
+
+    .image-slider img {
+      width: 100%; /* Imagen ajustable para que ocupe el 100% de su contenedor */
+      max-width: 1600px; /* Limitar el tamaño máximo de la imagen */
+      border-radius: 10px;
+    }
+
+    /* Footer con enlaces a redes sociales */
+    .footer {
+      background-color: #007ACC;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .footer ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 20px;
+    }
+
+    .footer ul li a:hover {
+      color: #ddecf6;
+    }
+
+    /* Media Queries para hacer el diseño responsivo */
+    @media (max-width: 768px) {
+      .top-bar {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo {
+        margin-bottom: 10px;
+      }
+
+      .top-nav ul {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .top-nav ul li {
+        margin-bottom: 10px;
+      }
+
+      .image-slider {
+        padding: 0 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 20px;
+      }
+
+      .top-nav ul li a {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+
+      .footer ul li a {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior con logo y menú de navegación -->
+  <div class="top-bar">
+    <div class="logo">Hospital Medicate</div>
+    <div class="top-nav">
+      <ul>
+        <li>
+          <a href="#">Registro</a>
+          <ul>
+            <li><a href="hms/user-login.php">Pacientes</a></li>
+            <li><a href="hms/doctor/">Doctores Login</a></li>
+            <li><a href="hms/admin">Administrador Login</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.php">Contactanos</a></li>
+      </ul>                 
+    </div>
+  </div>
+
+  <!-- Slider de imágenes centrado -->
+  <div class="image-slider">
+    <ul class="rslides" id="slider1">
+      <li><img src="images/slider-image1.jpg" alt="Imagen 1"></li>
+      <li><img src="images/slider-image2.jpg" alt="Imagen 2"></li>
+    </ul>
+  </div>
+
+  <!-- Footer con enlaces a redes sociales -->
+  <div class="footer">
+    <ul>
+      <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+      <li><a href="https://twitter.com" target="_blank">Twitter</a></li>
+      <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+    </ul>
+    <p>&copy; 2024 Hospital Medicate. Derechos reservados KVP</p>
+  </div>
+
+  <!-- Evitar el uso del botón "Atrás" del navegador -->
+  <script>
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+      history.pushState(null, null, location.href);
+    };
+  </script>
+</body>
+</html>
